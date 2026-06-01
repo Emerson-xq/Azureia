@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resumen — Azure IA</title>
+  <link rel="stylesheet" href="../shared.css">
+</head>
+<body>
+  <div class="page">
+    <a href="../index.html" class="back-link">← Volver al inicio</a>
+    <div class="page-header">
+      <div class="page-badge">// Azure Text Analytics</div>
+      <h1>📝 Resumen de Texto</h1>
+    </div>
+    <div class="card">
+      <label>Texto largo a resumir</label>
+      <textarea id="textoInput" placeholder="Ingresa un texto largo para que Azure genere un resumen automático..." style="min-height:180px"></textarea>
+      <label style="margin-top:16px">Número de frases en el resumen</label>
+      <input type="number" id="cantidadFrases" value="3" min="1" max="10" style="width:80px">
+      <button class="btn" onclick="resumir()">⚡ Resumir</button>
+      <div class="loading" id="loading"><div class="spinner"></div>Procesando con Azure Language...</div>
+    </div>
+    <div class="result-panel" id="resultado">
+      <div class="result-label">// Resumen generado</div>
+      <div class="result-text" id="resultText"></div>
+    </div>
+  </div>
+  <script src="./script.js"></script>
+</body>
+</html>

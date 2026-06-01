@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OCR — Azure IA</title>
+  <link rel="stylesheet" href="../shared.css">
+</head>
+<body>
+  <div class="page">
+    <a href="../index.html" class="back-link">← Volver al inicio</a>
+    <div class="page-header">
+      <div class="page-badge">// Azure Computer Vision OCR</div>
+      <h1>📄 OCR — Leer Texto</h1>
+    </div>
+    <div class="card">
+      <label>URL de la imagen con texto</label>
+      <input type="text" id="imageURL" placeholder="https://ejemplo.com/imagen-con-texto.jpg">
+      <button class="btn" onclick="procesarOCR()">⚡ Extraer Texto</button>
+      <div class="loading" id="loading"><div class="spinner"></div>Procesando con Azure OCR...</div>
+    </div>
+    <div class="result-panel" id="resultado">
+      <div class="result-label">// Texto detectado</div>
+      <div class="result-text" id="resultText"></div>
+    </div>
+  </div>
+  <script src="./script.js"></script>
+</body>
+</html>

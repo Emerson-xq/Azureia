@@ -1,0 +1,99 @@
+ * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(229, 227, 227, 0.562);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 850px;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 24px;
+            font-size: 22px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        input:focus {
+            border-color: #0078d4;
+        }
+
+        .botones {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        button:hover { opacity: 0.85; }
+
+        .btn-imagen { background: #0078d4; color: white; }
+        .btn-ocr    { background: #107c10; color: white; }
+
+        .panel {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .preview-box, .resultado-box {
+            flex: 1;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            min-height: 200px;
+            display: none;  
+        }
+
+        .preview-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .resultado-box {
+            padding: 14px;
+            background: #f9f9f9;
+            font-size: 14px;
+            color: #444;
+            white-space: pre-wrap;
+        }
+
+        .label {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 6px;
+        }

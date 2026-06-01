@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preguntas y Respuestas — Azure IA</title>
+  <link rel="stylesheet" href="../shared.css">
+</head>
+<body>
+  <div class="page">
+    <a href="../index.html" class="back-link">← Volver al inicio</a>
+    <div class="page-header">
+      <div class="page-badge">// Azure QnA / Language</div>
+      <h1>❓ Preguntas y Respuestas</h1>
+    </div>
+    <div class="card">
+      <label>Contexto (documento base)</label>
+      <textarea id="contextoInput" placeholder="Pega aquí el texto del cual deseas extraer respuestas..." style="min-height:140px"></textarea>
+      <label style="margin-top:16px">Pregunta</label>
+      <input type="text" id="preguntaInput" placeholder="¿Cuál es la pregunta que deseas responder?">
+      <button class="btn" onclick="responder()">⚡ Obtener Respuesta</button>
+      <div class="loading" id="loading"><div class="spinner"></div>Procesando con Azure Language...</div>
+    </div>
+    <div class="result-panel" id="resultado">
+      <div class="result-label">// Respuesta</div>
+      <div class="result-text" id="resultText"></div>
+    </div>
+  </div>
+  <script src="./script.js"></script>
+</body>
+</html>

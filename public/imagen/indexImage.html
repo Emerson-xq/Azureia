@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Análisis de Imagen — Azure IA</title>
+  <link rel="stylesheet" href="../shared.css">
+  <style>
+    .img-preview {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-top: 16px;
+      display: none;
+      border: 1px solid var(--border);
+    }
+    .img-preview.visible { display: block; }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+    }
+    .stat-row:last-child { border-bottom: none; }
+    .stat-val { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <a href="../index.html" class="back-link">← Volver al inicio</a>
+
+    <div class="page-header">
+      <div class="page-badge">// Azure Computer Vision</div>
+      <h1>Análisis de Imagen</h1>
+    </div>
+
+    <div class="card">
+      <label>URL de la imagen</label>
+      <input type="text" id="imageURL" placeholder="https://ejemplo.com/imagen.jpg" oninput="previsualizarImagen()">
+      <img id="preview" class="img-preview" alt="Vista previa">
+      <div style="display:flex;gap:10px">
+        <button class="btn" onclick="analizarImagen()">⚡ Analizar Imagen</button>
+      </div>
+      <div class="loading" id="loading"><div class="spinner"></div>Procesando con Azure Vision...</div>
+    </div>
+
+    <div class="result-panel" id="resultado">
+      <div class="result-label">// Resultado del análisis</div>
+      <div id="descRow" class="stat-row" style="display:none">
+        <span>Descripción</span><span class="stat-val" id="desc"></span>
+      </div>
+      <div id="confRow" class="stat-row" style="display:none">
+        <span>Confianza</span><span class="stat-val" id="conf"></span>
+      </div>
+      <div id="tagsSection" style="display:none">
+        <div class="stat-row"><span>Etiquetas detectadas</span></div>
+        <div class="tag-list" id="tags"></div>
+      </div>
+      <div class="result-text" id="rawResult" style="display:none"></div>
+    </div>
+  </div>
+
+  <script src="./scripts.js"></script>
+</body>
+</html>

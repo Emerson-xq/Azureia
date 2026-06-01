@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Análisis de Sentimientos — Azure IA</title>
+  <link rel="stylesheet" href="../shared.css">
+  <style>
+    .sentiment-display {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .sentiment-emoji {
+      font-size: 3.5rem;
+      line-height: 1;
+      filter: drop-shadow(0 0 16px rgba(0,212,255,0.3));
+    }
+
+    .sentiment-info { flex: 1; }
+
+    .sentiment-label {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .sentiment-score {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .bar-wrap {
+      height: 6px;
+      background: var(--border);
+      border-radius: 100px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 100px;
+      transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .sentiment-breakdown {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .breakdown-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .breakdown-pct {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .breakdown-name {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .positive .breakdown-pct { color: var(--success); }
+    .neutral  .breakdown-pct { color: var(--warning); }
+    .negative .breakdown-pct { color: var(--danger); }
+
+    .opinions-list { margin-top: 4px; }
+
+    .opinion-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+    }
+    .opinion-item:last-child { border-bottom: none; }
+
+    .opinion-text { color: var(--text); flex: 1; }
+    .opinion-badge {
+      font-size: 10px;
+      padding: 3px 10px;
+      border-radius: 100px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .badge-positive { background: rgba(34,197,94,0.1); color: var(--success); border: 1px solid rgba(34,197,94,0.2); }
+    .badge-neutral  { background: rgba(245,158,11,0.1); color: var(--warning); border: 1px solid rgba(245,158,11,0.2); }
+    .badge-negative { background: rgba(239,68,68,0.1);  color: var(--danger);  border: 1px solid rgba(239,68,68,0.2); }
+
+    .char-count {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: right;
+      margin-top: 6px;
+    }
+
+    .example-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .example-btn {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      padding: 6px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .example-btn:hover { border-color: var(--accent); color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <a href="../index.html" class="back-link">← Volver al inicio</a>
+
+    <div class="page-header">
+      <div class="page-badge">// Azure Text Analytics</div>
+      <h1>Análisis de Sentimientos</h1>
+    </div>
+
+    <div class="card">
+      <label>Texto a analizar</label>
+      <textarea id="textoInput" placeholder="Escribe o pega un texto aquí para analizar su sentimiento emocional..." oninput="updateCount()"></textarea>
+      <div class="char-count"><span id="charCount">0</span> caracteres</div>
+
+      <div class="example-btns">
+        <button class="example-btn" onclick="setExample('positivo')">+ Ejemplo positivo</button>
+        <button class="example-btn" onclick="setExample('negativo')">+ Ejemplo negativo</button>
+        <button class="example-btn" onclick="setExample('mixto')">+ Ejemplo mixto</button>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" onclick="analizarSentimientos()">⚡ Analizar Sentimiento</button>
+        <button class="btn btn-secondary" onclick="limpiar()">✕ Limpiar</button>
+      </div>
+      <div class="loading" id="loading"><div class="spinner"></div>Procesando con Azure Text Analytics...</div>
+    </div>
+
+    <div class="result-panel" id="resultado">
+      <div class="result-label">// Resultado del análisis</div>
+
+      <div class="sentiment-display" id="sentimentDisplay">
+        <div class="sentiment-emoji" id="sentimentEmoji">😐</div>
+        <div class="sentiment-info">
+          <div class="sentiment-label" id="sentimentLabel">Neutral</div>
+          <div class="sentiment-score" id="sentimentScore">Confianza: —</div>
+          <div class="bar-wrap">
+            <div class="bar-fill" id="sentimentBar" style="width:0%;background:var(--warning)"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sentiment-breakdown">
+        <div class="breakdown-item positive">
+          <div class="breakdown-pct" id="pctPositivo">0%</div>
+          <div class="breakdown-name">Positivo</div>
+        </div>
+        <div class="breakdown-item neutral">
+          <div class="breakdown-pct" id="pctNeutral">0%</div>
+          <div class="breakdown-name">Neutral</div>
+        </div>
+        <div class="breakdown-item negative">
+          <div class="breakdown-pct" id="pctNegativo">0%</div>
+          <div class="breakdown-name">Negativo</div>
+        </div>
+      </div>
+
+      <div id="opinionsSection" style="display:none">
+        <div class="result-label">// Opiniones detectadas</div>
+        <div class="opinions-list" id="opinionsList"></div>
+      </div>
+
+      <div class="result-text" id="rawResult" style="display:none"></div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

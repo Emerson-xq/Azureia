@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anonimación — Azure IA</title>
+  <link rel="stylesheet" href="../shared.css">
+</head>
+<body>
+  <div class="page">
+    <a href="../index.html" class="back-link">← Volver al inicio</a>
+    <div class="page-header">
+      <div class="page-badge">// Azure Text Analytics PII</div>
+      <h1>🔒 Anonimación de Datos</h1>
+    </div>
+    <div class="card">
+      <label>Texto con datos sensibles</label>
+      <textarea id="textoInput" placeholder="Ingresa texto con nombres, emails, teléfonos u otros datos personales..."></textarea>
+      <button class="btn" onclick="anonimizar()">⚡ Anonimizar</button>
+      <div class="loading" id="loading"><div class="spinner"></div>Procesando con Azure Language...</div>
+    </div>
+    <div class="result-panel" id="resultado">
+      <div class="result-label">// Texto anonimizado</div>
+      <div class="result-text" id="resultText"></div>
+      <div id="entidadesSection" style="display:none; margin-top:16px">
+        <div class="result-label">// Entidades detectadas</div>
+        <div class="result-text" id="entidades"></div>
+      </div>
+    </div>
+  </div>
+  <script src="./script.js"></script>
+</body>
+</html>

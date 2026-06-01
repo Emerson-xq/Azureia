@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Extracción de Frases — Azure IA</title>
+  <link rel="stylesheet" href="../shared.css">
+</head>
+<body>
+  <div class="page">
+    <a href="../index.html" class="back-link">← Volver al inicio</a>
+    <div class="page-header">
+      <div class="page-badge">// Azure Text Analytics</div>
+      <h1>⛏️ Extracción de Frases Clave</h1>
+    </div>
+    <div class="card">
+      <label>Texto de entrada</label>
+      <textarea id="textoInput" placeholder="Ingresa texto para extraer las frases y conceptos más relevantes..."></textarea>
+      <button class="btn" onclick="extraerFrases()">⚡ Extraer Frases Clave</button>
+      <div class="loading" id="loading"><div class="spinner"></div>Procesando con Azure Language...</div>
+    </div>
+    <div class="result-panel" id="resultado">
+      <div class="result-label">// Frases clave extraídas</div>
+      <div class="result-text" id="resultText"></div>
+    </div>
+  </div>
+  <script src="./script.js"></script>
+</body>
+</html>
